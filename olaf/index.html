@@ -43,7 +43,7 @@
     .bubble strong { color:#9b2731; }
     .pinrow { display:flex; justify-content:center; gap:10px; margin:22px 0 15px; }
     .pinrow input {
-      width:54px; height:60px; text-align:center; font-size:27px; font-weight:bold;
+      width:54px; min-width:0; height:60px; text-align:center; font-size:27px; font-weight:bold;
       border:2px solid var(--gold); border-radius:12px; background:#fffaf0; color:#193a30;
       outline:none;
     }
@@ -83,7 +83,6 @@
       <div class="error" id="error" role="status"></div>
       <div class="note">❄️ Niech magia Świąt będzie z Tobą! ❄️</div>
     </section>
-
     <section id="giftScreen" class="hidden">
       <div class="topline">Udało się!</div>
       <div class="santa" aria-hidden="true">🎅🏻🎁</div>
@@ -104,12 +103,29 @@
       <p>Gdy rodzice będą gotowi, otworzą otrzymany od organizatora link. Wtedy sprawdzimy, jak odnaleźć prezent!</p>
       <div class="note">🎄 Powodzenia w poszukiwaniach, Olafie! 🎄</div>
     </section>
+    <p class="note">Otwarcie i odblokowanie strony wysyła organizatorowi powiadomienie e-mail przez Google Apps Script. Strona nie przesyła Twojego PIN-u ani lokalizacji.</p>
   </main>
   <script>
+    // Adres wdrożonej aplikacji Google Apps Script.
+    const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbz0n1iQlWpVxFz0zIYkTzBayt-te3fJgV7hRFEUuWBZQGM7RQ_Rh5Dbq08iFrck0baSyA/exec';
+    const notified = new Set();
+    function notify(event) {
+      if (!NOTIFY_URL || notified.has(event)) return;
+      notified.add(event);
+      fetch(NOTIFY_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        credentials: 'omit',
+        keepalive: true,
+        referrerPolicy: 'no-referrer',
+        body: new URLSearchParams({ event })
+      }).catch(() => { /* Zabawa działa również bez powiadomień. */ });
+    }
+
     const inputs = [...document.querySelectorAll('.pinrow input')];
     inputs.forEach((input, i) => {
       input.addEventListener('input', () => {
-        input.value = input.value.replace(/\\D/g, '').slice(0,1);
+        input.value = input.value.replace(/\D/g, '').slice(0,1);
         if (input.value && inputs[i+1]) inputs[i+1].focus();
       });
       input.addEventListener('keydown', e => {
@@ -117,7 +133,7 @@
         if (e.key === 'Enter') unlock();
       });
       input.addEventListener('paste', e => {
-        const digits = (e.clipboardData || window.clipboardData).getData('text').replace(/\\D/g,'').slice(0,4);
+        const digits = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
         if (digits) { e.preventDefault(); digits.split('').forEach((d,j)=>{ if(inputs[j]) inputs[j].value=d; }); inputs[Math.min(digits.length,3)].focus(); }
       });
     });
@@ -126,6 +142,7 @@
       if (pin === '3005') {
         document.getElementById('pinScreen').classList.add('hidden');
         document.getElementById('giftScreen').classList.remove('hidden');
+        notify('olaf-unlock');
       } else {
         document.getElementById('error').textContent = 'To nie ten kod. Spróbuj jeszcze raz! 🎅';
         inputs.forEach(x=>x.value=''); inputs[0].focus();
@@ -133,6 +150,11 @@
     }
     document.getElementById('unlock').addEventListener('click', unlock);
     inputs[0].focus();
+    function notifyVisiblePage() {
+      if (document.visibilityState === 'visible') notify('olaf-open');
+    }
+    document.addEventListener('visibilitychange', notifyVisiblePage);
+    notifyVisiblePage();
   </script>
 </body>
 </html>

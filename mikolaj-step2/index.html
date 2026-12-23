@@ -1,160 +1,193 @@
 <!doctype html>
 <html lang="pl">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#123c32">
-  <title>Świąteczna tajemnica Olafa</title>
-  <style>
-    :root { --green:#123c32; --red:#a52d35; --gold:#e5bd69; --cream:#fff8e9; }
-    * { box-sizing:border-box; }
-    body {
-      margin:0; min-height:100vh; color:#fff8e9;
-      font-family: Georgia, "Times New Roman", serif;
-      background:
-        radial-gradient(circle at 12% 18%, #ffffff22 0 2px, transparent 3px),
-        radial-gradient(circle at 82% 30%, #ffffff25 0 2px, transparent 3px),
-        radial-gradient(circle at 25% 78%, #ffffff20 0 2px, transparent 3px),
-        linear-gradient(145deg,#0b2d27,#174b3d 55%,#0a2925);
-      background-size:150px 150px,190px 190px,230px 230px,auto;
-      display:flex; align-items:center; justify-content:center; padding:22px;
-    }
-    .card {
-      width:min(100%,520px); text-align:center; padding:clamp(22px,5vw,38px);
-      border:2px solid var(--gold); border-radius:24px;
-      background:linear-gradient(160deg,#17483cF2,#0e332dF5);
-      box-shadow:0 18px 55px #0007, inset 0 0 0 5px #e5bd6918;
-      position:relative; overflow:hidden;
-    }
-    .card:before,.card:after { content:"✦"; position:absolute; color:var(--gold); opacity:.8; font-size:25px; }
-    .card:before { top:15px; left:18px; } .card:after { bottom:15px; right:18px; }
-    .topline { color:var(--gold); letter-spacing:3px; text-transform:uppercase; font: bold 11px Arial,sans-serif; }
-    .santa { font-size:clamp(58px,15vw,82px); line-height:1.2; margin:8px 0; filter:drop-shadow(0 5px 3px #0005); }
-    h1 { color:#ffe3a2; font-size:clamp(29px,7vw,39px); margin:8px 0 12px; }
-    p { font-size:18px; line-height:1.55; margin:10px 0; }
-    .bubble {
-      position:relative; margin:24px auto 22px; max-width:390px; padding:17px 19px;
-      color:#26352e; background:#fff8e9; border:2px solid var(--gold);
-      border-radius:20px; font:17px/1.45 Arial,sans-serif; text-align:left;
-      box-shadow:0 5px 0 #0002;
-    }
-    .bubble:after { content:""; position:absolute; left:38px; bottom:-16px; width:24px; height:24px;
-      background:#fff8e9; border-right:2px solid var(--gold); border-bottom:2px solid var(--gold); transform:rotate(45deg); }
-    .bubble strong { color:#9b2731; }
-    .pinrow { display:flex; justify-content:center; gap:10px; margin:22px 0 15px; }
-    .pinrow input {
-      width:54px; min-width:0; height:60px; text-align:center; font-size:27px; font-weight:bold;
-      border:2px solid var(--gold); border-radius:12px; background:#fffaf0; color:#193a30;
-      outline:none;
-    }
-    button {
-      border:0; border-radius:999px; padding:14px 30px; background:linear-gradient(#f5d88f,#d9aa50);
-      color:#3d2710; font-size:17px; font-weight:bold; cursor:pointer; box-shadow:0 4px 0 #8e6327;
-    }
-    button:active { transform:translateY(2px); box-shadow:0 2px 0 #8e6327; }
-    .error { min-height:24px; color:#ffd0d0; font: bold 14px Arial,sans-serif; }
-    .hidden { display:none; }
-    .appicon { width:82px; height:82px; object-fit:contain; display:block; margin:18px auto 10px;
-      border-radius:20px; background:#fff; padding:8px; }
-    .note { margin-top:22px; color:#e8d8b7; font:12px/1.4 Arial,sans-serif; }
-    .ribbon { display:inline-block; padding:7px 14px; border:1px solid var(--gold); border-radius:999px; color:#ffe3a2; font:12px Arial,sans-serif; letter-spacing:1px; }
-    a { color:#ffe3a2; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#10182e">
+<title>Mikołaj – Świąteczna misja 2</title>
+<style>
+:root{color-scheme:dark;--navy:#10182e;--gold:#ffda8b;--ice:#e8f4ff;--muted:#bad0e6}
+*{box-sizing:border-box}
+html{min-height:100%}
+body{margin:0;min-height:100svh;display:grid;place-items:center;padding:24px 16px;overflow-x:hidden;background:radial-gradient(ellipse at 75% 3%,#365577 0,transparent 47%),radial-gradient(ellipse at 8% 95%,#2a5369 0,transparent 45%),linear-gradient(150deg,#0b1225,#182840 58%,#102136);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ice)}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(circle,#fff 0 1px,transparent 1.8px),radial-gradient(circle,#b2d8ff88 0 1px,transparent 2px);background-size:103px 139px,157px 191px;background-position:19px 6px,48px 80px;opacity:.55}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.flake{position:absolute;top:-25px;color:#edfbff;animation:fall linear infinite;text-shadow:0 0 8px #9acfff;opacity:.65}
+@keyframes fall{to{transform:translate(25px,calc(100vh + 60px)) rotate(190deg)}}
+.card{position:relative;width:min(100%,460px);background:linear-gradient(165deg,#243b57ed,#14263dee 65%,#142239);border:1px solid #a9d2fa55;border-radius:28px;box-shadow:0 28px 80px #020a1999,inset 0 1px 0 #f6f7ff20;padding:26px 26px 20px;text-align:center;overflow:hidden}
+.card::before{content:"";height:3px;position:absolute;top:0;left:15%;right:15%;background:linear-gradient(90deg,transparent,#f5d399,transparent)}
+.header{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.stage{display:inline-flex;align-items:center;gap:6px;color:var(--gold);font-size:11px;font-weight:800;letter-spacing:1.9px;text-transform:uppercase;white-space:nowrap}
+.music{border:1px solid #b6d5f446;border-radius:30px;background:#102239b0;color:var(--ice);padding:9px 11px;font:600 12px system-ui;cursor:pointer;white-space:nowrap}
+.music[aria-pressed=true]{color:var(--gold);border-color:#e8c2788c}
+.hero{height:142px;position:relative;display:grid;place-items:center;margin:0 auto 10px}
+.orbit{width:128px;height:128px;border-radius:50%;border:1px solid #e6edff4b;display:grid;place-items:center;background:radial-gradient(circle at 50% 55%,#c2eaff28,#a9d3f406 70%);box-shadow:0 0 50px #99bff72e;position:relative}
+.orbit::before,.orbit::after{content:"✦";position:absolute;color:var(--gold);font-size:26px;text-shadow:0 0 14px #f1bd69}
+.orbit::before{top:0;right:-8px}.orbit::after{bottom:0;left:-9px;font-size:19px}
+.hero-icon{font-size:76px;line-height:1;filter:drop-shadow(0 10px 12px #02081580);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+h1{font-family:Georgia,"Times New Roman",serif;font-size:clamp(36px,8vw,47px);letter-spacing:-1.6px;line-height:1.06;margin:0 0 10px;font-weight:normal;color:#fff4d8}
+p{font-size:16px;line-height:1.6;color:var(--muted);margin:8px 0}
+.hint{margin:22px 0 18px;padding:17px 17px 17px 19px;background:#e6f4ff;color:#17324b;border-radius:16px 16px 16px 5px;text-align:left;box-shadow:0 5px 16px #0f172c33;position:relative}
+.hint::after{content:"";position:absolute;bottom:-9px;left:15px;width:18px;height:18px;background:#e6f4ff;transform:rotate(45deg);border-radius:0 0 4px 0}
+.hint b{display:block;color:#1b5874;font-size:11px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:5px}
+.hint span{font-size:17px;line-height:1.5;font-weight:650}
+label{display:block;text-align:center;margin:23px 0 9px;color:var(--ice);font-weight:700;font-size:14px}
+.pin{display:block;width:178px;max-width:100%;margin:auto;border:1px solid #a7c7e9;border-radius:14px;background:#0d1e34;color:#fff;font:700 34px ui-monospace,SFMono-Regular,Consolas,monospace;text-align:center;letter-spacing:.3em;padding:12px 0 12px .3em;outline:none}
+.pin:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffda8b30}
+.pin::placeholder{color:#8aa3bd}
+.primary{display:block;width:100%;margin:16px 0 0;background:linear-gradient(120deg,#ffdfa0,#e5af55);color:#32240c;border:0;border-radius:15px;padding:16px;font-weight:800;font-size:16px;text-decoration:none;box-shadow:0 6px 19px #e6ba5940;cursor:pointer;transition:transform .2s}
+.primary:active{transform:scale(.98)}
+.error{min-height:23px;margin-top:8px;color:#ffb5b5;font-size:13px;font-weight:600}
+.note{padding-top:16px;border-top:1px solid #a3c6ec25;margin-top:11px;font-size:11px;color:#acc7df;line-height:1.55}
+.hidden{display:none!important}
+.app{display:flex;align-items:center;text-align:left;gap:14px;background:#10243a;border:1px solid #b6d5f42e;border-radius:17px;padding:16px;margin:21px 0}
+.app-symbol{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:17px;background:#f8fbff;font-size:32px}
+.app-symbol svg{width:48px;height:48px;display:block}
+.app strong{font-size:19px;color:#fff}.app small{display:block;color:#a8c3dc;margin-top:4px}
+.gift-copy{font-size:20px;font-weight:700;color:#fff4d8;line-height:1.35;margin-top:20px}
+@media(max-width:370px){.card{padding:21px 18px 17px}.hero{height:119px}.orbit{width:108px;height:108px}.hero-icon{font-size:64px}.stage{font-size:10px;letter-spacing:1px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.snow{display:none}}
+</style>
 </head>
 <body>
-  <main class="card">
-    <section id="pinScreen">
-      <div class="topline">Tajemnica świąteczna</div>
-      <div class="santa" aria-hidden="true">🎅🏻</div>
-      <h1>Ho, ho, ho, Olafie!</h1>
-      <p>Mam dla Ciebie pewną tajemnicę.<br>Najpierw musisz podać czterocyfrowy kod!</p>
-      <div class="bubble">
-        <strong>Podpowiedź od Mikołaja:</strong><br>
-        „Ho, ho, ho! Te cztery cyfry znajdziesz na tablicach rejestracyjnych Waszych aut. Powodzenia!”
-      </div>
-      <div class="topline">Wpisz czterocyfrowy PIN</div>
-      <div class="pinrow" aria-label="Czterocyfrowy PIN">
-        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Pierwsza cyfra" autocomplete="one-time-code">
-        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Druga cyfra">
-        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Trzecia cyfra">
-        <input inputmode="numeric" pattern="[0-9]*" maxlength="1" aria-label="Czwarta cyfra">
-      </div>
-      <button id="unlock">Odkryj tajemnicę</button>
-      <div class="error" id="error" role="status"></div>
-      <div class="note">❄️ Niech magia Świąt będzie z Tobą! ❄️</div>
-    </section>
-    <section id="giftScreen" class="hidden">
-      <div class="topline">Udało się!</div>
-      <div class="santa" aria-hidden="true">🎅🏻🎁</div>
-      <h1>Olafie, zaczynamy!</h1>
-      <div class="ribbon">MISJA SPECJALNA</div>
-      <p style="font-size:21px;color:#ffe3a2;font-weight:bold;margin-top:22px">
-        W pobliżu czeka na Ciebie niespodzianka!
-      </p>
-      <p>Poproś rodziców, aby zainstalowali na jednym ze swoich smartfonów aplikację <strong>Find Hub</strong>.</p>
-      <div class="appicon" aria-label="Ikona aplikacji Find Hub">
-        <svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Symbol lokalizacji">
+<div class="snow" id="snow" aria-hidden="true"></div>
+<main class="card">
+  <header class="header">
+    <span class="stage">✦ Świąteczna misja · 2</span>
+    <button class="music" type="button" id="music" aria-pressed="false">♫ Włącz muzykę</button>
+  </header>
+  <section id="pinScreen">
+    <div class="hero" aria-hidden="true"><div class="orbit"><div class="hero-icon">🛷</div></div></div>
+    <h1>Mikołaju!</h1>
+    <p>Świąteczna misja trwa.<br>Przed Tobą kolejna tajemnica.</p>
+    <div class="hint"><b>Podpowiedź od Mikołaja</b><span>Wpisz od tyłu cyfry ze swojego nr rejestracyjnego.</span></div>
+    <form id="pinForm">
+      <label for="pin">Trzycyfrowy kod PIN</label>
+      <input class="pin" id="pin" inputmode="numeric" pattern="[0-9]{3}" maxlength="3" placeholder="•••" autocomplete="off" required aria-label="Trzycyfrowy kod PIN">
+      <button class="primary" type="submit">Odkryj niespodziankę ✦</button>
+      <div id="error" class="error" role="status" aria-live="polite"></div>
+    </form>
+  </section>
+  <section id="giftScreen" class="hidden">
+    <div class="hero" aria-hidden="true"><div class="orbit"><div class="hero-icon">🎁</div></div></div>
+    <h1 id="giftTitle" tabindex="-1">Brawo, Mikołaju!</h1>
+    <p class="gift-copy">W pobliżu czeka na Ciebie niespodzianka!</p>
+    <p>Zainstaluj na swoim telefonie z Androidem aplikację <strong>Find Hub</strong>. Pomoże Ci odnaleźć prezent.</p>
+    <div class="app">
+      <div class="app-symbol" aria-label="Symbol lokalizacji Find Hub"><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Symbol lokalizacji">
           <circle cx="32" cy="32" r="27" fill="#e8f0fe"/>
           <path d="M32 9c-10 0-18 8-18 18 0 13 18 29 18 29s18-16 18-29C50 17 42 9 32 9z" fill="#4285f4"/>
           <circle cx="32" cy="27" r="8" fill="#fff"/>
           <circle cx="32" cy="27" r="3.5" fill="#34a853"/>
-        </svg>
-      </div>
-      <p>Gdy rodzice będą gotowi, otworzą otrzymany od Świętego Mikołaja link. Wtedy sprawdzimy, jak odnaleźć prezent!</p>
-      <p>🔔 A jak będziesz blisko swojego prezentu, nie zapomnij włączyć dźwięku lokalizatora w Find Hub.</p>
-      <div class="note">🎄 Powodzenia w poszukiwaniach, Olafie! 🎄</div>
-    </section>
-  </main>
-  <script>
-    // Adres wdrożonej aplikacji Google Apps Script.
-    const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbz0n1iQlWpVxFz0zIYkTzBayt-te3fJgV7hRFEUuWBZQGM7RQ_Rh5Dbq08iFrck0baSyA/exec';
-    const notified = new Set();
-    function notify(event) {
-      if (!NOTIFY_URL || notified.has(event)) return;
-      notified.add(event);
-      fetch(NOTIFY_URL, {
-        method: 'POST',
-        mode: 'no-cors',
-        credentials: 'omit',
-        keepalive: true,
-        referrerPolicy: 'no-referrer',
-        body: new URLSearchParams({ event })
-      }).catch(() => { /* Zabawa działa również bez powiadomień. */ });
-    }
+        </svg></div>
+      <div><strong>Google Find Hub</strong><small>Android · Google Play</small></div>
+    </div>
+    <a class="primary" href="https://play.google.com/store/apps/details?id=com.google.android.apps.adm">Pobierz Find Hub</a>
+    <p style="font-size:14px;margin-top:18px">Gdy otrzymasz link od organizatora, otwórz go i rozpocznij poszukiwania. Powodzenia! 🎄</p>
+  </section>
+  <footer class="note">Otwarcie i odblokowanie strony wysyła organizatorowi powiadomienie e-mail przez Google Apps Script. Strona nie przesyła Twojego PIN-u ani lokalizacji.</footer>
+</main>
+<script>
+  const NOTIFY_URL = 'https://script.google.com/macros/s/AKfycbz0n1iQlWpVxFz0zIYkTzBayt-te3fJgV7hRFEUuWBZQGM7RQ_Rh5Dbq08iFrck0baSyA/exec';
+  const sent = new Set();
+  function notify(event) {
+    if (sent.has(event)) return;
+    sent.add(event);
+    fetch(NOTIFY_URL, {
+      method:'POST', mode:'no-cors', credentials:'omit', keepalive:true,
+      referrerPolicy:'no-referrer', body:new URLSearchParams({event})
+    }).catch(() => { /* Zabawa działa również bez powiadomień. */ });
+  }
+  function notifyOpen(){
+    if(document.visibilityState === 'visible') notify('mikolaj-step2-open');
+  }
+  document.addEventListener('visibilitychange',notifyOpen);
+  notifyOpen();
 
-    const inputs = [...document.querySelectorAll('.pinrow input')];
-    inputs.forEach((input, i) => {
-      input.addEventListener('input', () => {
-        input.value = input.value.replace(/\D/g, '').slice(0,1);
-        if (input.value && inputs[i+1]) inputs[i+1].focus();
-      });
-      input.addEventListener('keydown', e => {
-        if (e.key === 'Backspace' && !input.value && inputs[i-1]) inputs[i-1].focus();
-        if (e.key === 'Enter') unlock();
-      });
-      input.addEventListener('paste', e => {
-        const digits = (e.clipboardData || window.clipboardData).getData('text').replace(/\D/g,'').slice(0,4);
-        if (digits) { e.preventDefault(); digits.split('').forEach((d,j)=>{ if(inputs[j]) inputs[j].value=d; }); inputs[Math.min(digits.length,3)].focus(); }
-      });
+  const pin = document.getElementById('pin');
+  pin.addEventListener('input',()=>{
+    pin.value = pin.value.replace(/\D/g,'').slice(0,3);
+    document.getElementById('error').textContent='';
+  });
+  document.getElementById('pinForm').addEventListener('submit',e=>{
+    e.preventDefault();
+    if(pin.value === '321'){
+      document.getElementById('pinScreen').classList.add('hidden');
+      document.getElementById('giftScreen').classList.remove('hidden');
+      document.getElementById('giftTitle').focus();
+      notify('mikolaj-step2-unlock');
+    }else{
+      document.getElementById('error').textContent='Nie ten kod! Spróbuj jeszcze raz.';
+      pin.value='';pin.focus();
+    }
+  });
+
+  // Własna krótka, świąteczna melodia dzwoneczkowa, bez zewnętrznych plików.
+  const melody = [
+    [76,1],[79,1],[81,1],[83,2],[81,1],[79,2],
+    [74,1],[78,1],[79,1],[81,2],[79,1],[76,2],
+    [72,1],[76,1],[79,1],[84,2],[83,1],[81,2],
+    [79,1],[76,1],[74,2],[72,3],[0,1]
+  ];
+  const musicButton = document.getElementById('music');
+  let audio, playing=false, timer, activeNotes=new Set();
+  function bell(note,when,duration,volume){
+    if(!note || !audio)return;
+    const gain=audio.createGain(), osc=audio.createOscillator(), shimmer=audio.createOscillator(), mix=audio.createGain();
+    const hz=440*Math.pow(2,(note-69)/12);
+    osc.type='sine';osc.frequency.value=hz;
+    shimmer.type='sine';shimmer.frequency.value=hz*2.01;
+    mix.gain.value=.18;
+    osc.connect(gain);shimmer.connect(mix);mix.connect(gain);gain.connect(audio.destination);
+    gain.gain.setValueAtTime(.0001,when);
+    gain.gain.exponentialRampToValueAtTime(volume,when+.025);
+    gain.gain.exponentialRampToValueAtTime(.0001,when+duration);
+    const pair={osc,shimmer};activeNotes.add(pair);
+    osc.onended=()=>{activeNotes.delete(pair);gain.disconnect();mix.disconnect();};
+    osc.start(when);shimmer.start(when);
+    osc.stop(when+duration+.03);shimmer.stop(when+duration+.03);
+  }
+  function playPhrase(){
+    if(!playing || !audio)return;
+    let t=audio.currentTime+.08, beat=.34;
+    const harmony=[48,50,53,55];
+    melody.forEach(([note,dur],i)=>{
+      bell(note,t,Math.min(.7,dur*beat+.18),.045);
+      if(i%6===0)bell(harmony[Math.floor(i/6)%4],t,1.05,.025);
+      t+=dur*beat;
     });
-    function unlock() {
-      const pin = inputs.map(x=>x.value).join('');
-      if (pin === '3005') {
-        document.getElementById('pinScreen').classList.add('hidden');
-        document.getElementById('giftScreen').classList.remove('hidden');
-        notify('olaf-unlock');
-      } else {
-        document.getElementById('error').textContent = 'To nie ten kod. Spróbuj jeszcze raz! 🎅';
-        inputs.forEach(x=>x.value=''); inputs[0].focus();
-      }
-    }
-    document.getElementById('unlock').addEventListener('click', unlock);
-    inputs[0].focus();
-    function notifyVisiblePage() {
-      if (document.visibilityState === 'visible') notify('olaf-open');
-    }
-    document.addEventListener('visibilitychange', notifyVisiblePage);
-    notifyVisiblePage();
-  </script>
+    timer=setTimeout(playPhrase,(t-audio.currentTime+.35)*1000);
+  }
+  function stopMusic(){
+    playing=false; clearTimeout(timer);
+    activeNotes.forEach(({osc,shimmer})=>{try{osc.stop();shimmer.stop();}catch(e){}});
+    activeNotes.clear();
+    musicButton.setAttribute('aria-pressed','false');
+    musicButton.textContent='♫ Włącz muzykę';
+  }
+  musicButton.addEventListener('click',async ()=>{
+    if(playing){stopMusic();return;}
+    try{
+      const AudioContext=window.AudioContext||window.webkitAudioContext;
+      if(!AudioContext)throw Error('Audio unavailable');
+      if(!audio)audio=new AudioContext();
+      await audio.resume();
+      playing=true;musicButton.setAttribute('aria-pressed','true');
+      musicButton.textContent='Ⅱ Wycisz muzykę';playPhrase();
+    }catch(e){musicButton.textContent='Muzyka niedostępna';}
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden&&playing)stopMusic();});
+  const snow=document.getElementById('snow');
+  for(let i=0;i<19;i++){
+    const f=document.createElement('span');f.className='flake';
+    f.textContent=i%3===0?'❄':'·';
+    f.style.left=((i*43+11)%100)+'%';
+    f.style.fontSize=(10+i%4*5)+'px';
+    f.style.animationDuration=(9+i%7)+'s';
+    f.style.animationDelay=(-i*1.7)+'s';
+    snow.appendChild(f);
+  }
+</script>
 </body>
 </html>

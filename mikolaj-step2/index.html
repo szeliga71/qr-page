@@ -43,6 +43,7 @@ label{display:block;text-align:center;margin:23px 0 9px;color:var(--ice);font-we
 .hidden{display:none!important}
 .app{display:flex;align-items:center;text-align:left;gap:14px;background:#10243a;border:1px solid #b6d5f42e;border-radius:17px;padding:16px;margin:21px 0}
 .app-symbol{display:grid;place-items:center;flex:none;width:60px;height:60px;border-radius:17px;background:#f8fbff;font-size:32px}
+.app-symbol svg{width:48px;height:48px;display:block}
 .app strong{font-size:19px;color:#fff}.app small{display:block;color:#a8c3dc;margin-top:4px}
 .gift-copy{font-size:20px;font-weight:700;color:#fff4d8;line-height:1.35;margin-top:20px}
 @media(max-width:370px){.card{padding:21px 18px 17px}.hero{height:119px}.orbit{width:108px;height:108px}.hero-icon{font-size:64px}.stage{font-size:10px;letter-spacing:1px}}
@@ -74,7 +75,12 @@ label{display:block;text-align:center;margin:23px 0 9px;color:var(--ice);font-we
     <p class="gift-copy">W pobliżu czeka na Ciebie niespodzianka!</p>
     <p>Zainstaluj na swoim telefonie z Androidem aplikację <strong>Find Hub</strong>. Pomoże Ci odnaleźć prezent.</p>
     <div class="app">
-      <div class="app-symbol" aria-hidden="true">📍</div>
+      <div class="app-symbol" aria-label="Symbol lokalizacji Find Hub"><svg viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Symbol lokalizacji">
+          <circle cx="32" cy="32" r="27" fill="#e8f0fe"/>
+          <path d="M32 9c-10 0-18 8-18 18 0 13 18 29 18 29s18-16 18-29C50 17 42 9 32 9z" fill="#4285f4"/>
+          <circle cx="32" cy="27" r="8" fill="#fff"/>
+          <circle cx="32" cy="27" r="3.5" fill="#34a853"/>
+        </svg></div>
       <div><strong>Google Find Hub</strong><small>Android · Google Play</small></div>
     </div>
     <a class="primary" href="https://play.google.com/store/apps/details?id=com.google.android.apps.adm">Pobierz Find Hub</a>
